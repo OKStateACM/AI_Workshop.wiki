@@ -108,3 +108,5 @@ First thing you will need to do is login and install some libraries on csx. Foll
 * Convolution Networks - computer vision image recognition?
 * LSTM Generator - let your computer write code for you!
 * Movie review classifier - teach your computer how to interpret movie reviews so it knows what not to watch (uses pretrained network)
+* spiral classifier? - shows the effects of having more layers nicely, how a model can overfit, etc.
+  * [example](https://github.com/tflearn/tflearn/blob/master/examples/notebooks/spiral.ipynb)
