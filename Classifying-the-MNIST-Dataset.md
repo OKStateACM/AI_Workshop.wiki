@@ -81,8 +81,10 @@ There's also `import tflearn as tf` which we will see later allows us to access 
 #Getting Started
 
 * first things first, we need to import the tflearn library, as well as the MNIST dataset we will be using. Fortunately tflearn already includes this dataset for us.
+
     import tflearn
     import tflearn.datasets.mnist as mnist  #name it mnist so we don't need to spell out tflearn.datasets.mnist all the time
+
 Next step is to build our network. It will look something like this:
 ![mnist network](https://3.bp.blogspot.com/-mDyzBzA4btg/V4_Z0f2mc7I/AAAAAAAAE3M/dtU8hT661fQWtnRC_JvIH_4qifQomZ4PACLcB/s1600/MNIST_neuralnet_image.png)
 
@@ -93,7 +95,7 @@ Note the activation functions for each layer. The tanh function is for the hidde
     # build the network
     input_layer = tflearn.input_data(shape=[None, 784])
     hidden_layer = tflearn.fully_connected(input_layer, 100, activation='tanh')
-    output_layer = tflearn.fully_connected(hidden_lauer, 10, activation='softmax')
+    output_layer = tflearn.fully_connected(hidden_layer, 10, activation='softmax')
 
 We also need to load our data, however *how* we load it is important. Note we are using a probability distribution for our output layer due to the softmax function. Our training examples need to be formatted in a similar way, aka a 10-dimensional vector of probabilities from 0-1 and summing up to one so, that we can compare the two later in our loss function. Since we know the digit in the image, we can think of the probability of the image being that digit as 100%, and all other digits as 0%. This format is know as 'one hot' and tflearn has a simple helper function to format the data accordingly.
 
@@ -109,10 +111,11 @@ A note about the learning rate: When we adjust our weights based on the error, w
 
     # Regression using SGD with learning rate decay
     sgd = tflearn.SGD(learning_rate=0.1, lr_decay=0.96, decay_step=1000) #create the optimizer function
-    trainer = tflearn.regression(softmax, optimizer=sgd, loss='mse')
+    accuracy = tflearn.metrics.Accuracy() #create a function to define our model's accuracy. (use tflearn's builtin)
+    trainer = tflearn.regression(output_layer, optimizer=sgd, loss='mean_square', metric=accuracy)
 
 And finally, we can train the network on the data using tflearn's built in functions
 
     # Training
-    model = tflearn.DNN(output, tensorboard_verbose=0)
+    model = tflearn.DNN(output_layer, tensorboard_verbose=0)
     model.fit(X, Y, n_epoch=20, validation_set=(testX, testY), show_metric=True)
