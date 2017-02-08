@@ -94,19 +94,19 @@ as a group, we will work through the letter classification problem to get a conc
   * Can there be too many knobs? is so, how do we find the right amount?
 * What do you know now that you didn't know 3 hours ago?
   * more importantly, what do you *understand* now that you didn't 3 hours ago?
-* If you had to explain everything you just did in a few sentences to someone how would you do it?
+* If you had to sum up what you just did in a few sentences to someone, how would you do it?
 * What aspects of AI fascinate you?
   * what problems do you want to solve?
   * what algorithms do you think are awesome?
+* what sort of moral/ethical or legal issues can you see?
+  * self driving cars - who is at fault in an accident?
+  * face recognition - what happens when it's wrong?
 
-# Codelab menu
+# Codelab
 
 First thing you will need to do is login and install some libraries on csx. Follow the guide [[here|Getting Setup]]
 
-* Classification Problem - recognizing characters from an image - aka Optical Character Recognition
-* Reinforcement Learning - learn by doing, and failing several thousand times, to ??? do something cool?
-* Convolution Networks - computer vision image recognition?
-* LSTM Generator - let your computer write code for you!
-* Movie review classifier - teach your computer how to interpret movie reviews so it knows what not to watch (uses pretrained network)
-* spiral classifier? - shows the effects of having more layers nicely, how a model can overfit, etc.
-  * [example](https://github.com/tflearn/tflearn/blob/master/examples/notebooks/spiral.ipynb)
+* [[Classic Classification Problem|]] - recognizing handwritten characters from an image - (aka Optical Character Recognition)
+* [[Reinforcement Learning|]] - learn by doing, and failing several thousand times, to play a game
+* [[Convolution Networks|]] - advanced computer vision image recognition
+* [[LSTM Generator|LSTM_Generator]] - let your computer write for you!
