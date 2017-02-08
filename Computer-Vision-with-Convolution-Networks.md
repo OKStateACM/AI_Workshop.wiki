@@ -115,7 +115,7 @@ As we build our network, we made use of *dropout*. This is a technique to avoid 
     fully_connected_1 = fully_connected(maxpool_2, 512, activation='relu') # layer of 512 rectified linear units
     fully_connected_1 = dropout(fully_connected_1, 0.5) # dropout rate of 50%
     output = fully_connected(fully_connected_1, 10, activation='softmax') # final layer, one node for each of the 10 image classes. we use softmax as with the MNIST classifier
-optimization = regression(network, optimizer='adam',  #Adam is an improvement on SGD, however the principal is the same.
+    optimizer = regression(output, optimizer='adam',  #Adam is an improvement on SGD, however the principal is the same.
                      loss='categorical_crossentropy', # rather than mean-squared error, we use a different loss function
                      learning_rate=0.001)
 
@@ -124,7 +124,7 @@ optimization = regression(network, optimizer='adam',  #Adam is an improvement on
 finally, we will train the network for 50 runs through the data.
 
     # Train using classifier. shuffle the data, and use train with a batch size of 96 images at a time.
-    model = tflearn.DNN(network, tensorboard_verbose=0)
+    model = tflearn.DNN(optimizer, tensorboard_verbose=0)
     model.fit(X, Y, n_epoch=50, shuffle=True, validation_set=(X_test, Y_test),
           show_metric=True, batch_size=96, run_id='cifar10_cnn')
 
