@@ -3,16 +3,15 @@
 ## Discussion
 
 * What does Artificial Intelligence mean to you? What examples do you think of?
-  * Google's Alpha Go
-  * Self driving cars
+  * Google's AlphaGo
+  * Self-driving cars
   * Video game AI
   * What else?
 * What do you expect to get out of this? Why are you here?
-  * have you done anything already? what have you looked at?
-* What is the difference between alpha go and deep blue?
-  * what is the fundamental difference between chess and go? Why is go so hard?
-  * brute force searching / expert rules and algorithms / machine learning / genetic algorithms
-* 
+  * Have you done anything already? What have you looked at?
+* What is the difference between AlphaGo and Deep Blue?
+  * What is the fundamental difference between chess and Go? Why is Go so hard?
+  * Brute force searching / expert rules and algorithms / machine learning / genetic algorithms
 * Buzzwords associated with AI you may have heard:
   * Deep Learning
   * Machine Learning
@@ -24,10 +23,10 @@
 
 ## Intro to AI
 
-* prerequisite: 
-  * *familiarity* with calculus, especially conceptual understand of what a derivative is. 
-  * what a vector is -> [quick intro](https://www.mathsisfun.com/algebra/vectors.html) just know *what* they are, not even how to math with them. the term may be used a bit.
-  * (optional) familiarity with derivatives in multi-dimensional spaces, aka gradients
+* Prerequisites:
+  * *Familiarity* with calculus, especially a conceptual understanding of what a derivative is.
+  * What a vector is -> [quick intro](https://www.mathsisfun.com/algebra/vectors.html) -- just know *what* they are, not even how to math with them. The term may be used a bit.
+  * _(optional)_ Familiarity with derivatives in multi-dimensional spaces, aka gradients
 
 Artificial intelligence is a difficult topic to talk about. There are many different types of AI, and many different definitions of what AI is. The focus of this workshop is on machine learning, especially with neural networks. We will explain what machine learning is, what neural networks are, and how neural networks and machine learning are used to solve tough problems in the real world. After an introduction, we will as a group walk through a fairly simple example of using a neural network to learn to classify images of letters, correctly identifying the letter in the image. After that, you are on your own to follow the labs for several other AI examples. Toward the end, we will discuss more about AI, and how our perspective may have changed in this short time we have. We hope you all have fun!
 
@@ -35,9 +34,9 @@ Artificial intelligence is a difficult topic to talk about. There are many diffe
 
 ##### Disclaimer: Math Ahead!
 * Machine Learning is using a computer to **learn** over time how to solve a problem. In other words, it was not **programmed** to solve the problem, it was programmed to **learn** to solve the problem on its own.
-  * many real problems are very difficult to program a solution for (ex. how do you play go? There are experts in go, but we can't easily formulate their intuition, knowledge and experience as a series of computations)
-  * this is the heart of AI -> Programming is an excercise in reforming what we know ourselves in a form a computer can use to do something. Things that are easy to forumlate as a series of steps lend themselves well to computer programs. However as you probably are aware, things we take for granted are often very difficult to represent as a computer program.
-  * By letting the computer find its own way to solve a problem, we no longer have to do all the hard work ourselves. However, this isn't a silver bullet. There are many problems that are better left to programmers, and there is still a lot of work in formulating a given prolem as a ML task, as we will see. 
+  * Many real problems are very difficult to program a solution for (ex: How do you play go? There are experts in go, but we can't easily formulate their intuition, knowledge and experience as a series of computations)
+  * This is the heart of AI -> Programming is an exercise in reforming what we know ourselves in a form a computer can use to do something. Things that are easy to formulate as a series of steps lend themselves well to computer programs. However as you probably are aware, things we take for granted are often very difficult to represent as a computer program.
+  * By letting the computer find its own way to solve a problem, we no longer have to do all the hard work ourselves. However, this isn't a silver bullet. There are many problems that are better left to programmers, and there is still a lot of work in formulating a given problem as a ML task, as we will see.
 * Think of *learning* as finding the representation of a function that you do not know
   * concrete ex regression
   * imagine the function of the best action to take at any given time in a video game
