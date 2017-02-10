@@ -174,5 +174,5 @@ The first thing you will need to do is login and install some libraries on CSX. 
 
 * [[Classic Classification Problem|Classifying-The-MNIST-Dataset]] - recognizing handwritten characters from an image - (aka Optical Character Recognition)
 * [[Reinforcement Learning|]] - learn by doing, and failing several thousand times, to play a game
-* [[Convolution Networks|Computer-Vision-with-Convolution_Networks]] - advanced computer vision image recognition
+* [[Convolution Networks|Computer-Vision-with-Convolution-Networks]] - advanced computer vision image recognition
 * [[LSTM Generator|LSTM-Generator]] - let your computer write for you!
