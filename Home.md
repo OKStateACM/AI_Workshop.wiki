@@ -103,7 +103,9 @@ Artificial intelligence is a difficult topic to talk about. There are many diffe
     * Most importantly, the **derivative** is easy to compute as well.
     * Call them *Artificial Neural Networks*, aka ANN
 * "Deep Learning" is mostly a buzzword. It simply means using an ANN with more than 1 layer. 
-  * anything described as "Deep" in AI is refering to this property of having many layers in an ANN.
+  * anything described as "Deep" in AI is referring to this property of having many layers in an ANN.
+  * layers in between the input and output are called **hidden layers** because their state is not directly visible.
+  * one or more *hidden layers* = **deep**
 * By using ANNs, SGD is simple
   * The *backpropagation algorithm* can calculate the derivative of the error function with regards to the parameters.
   * ANN is simply being used as a **model** and is certainly not the *only* model.
