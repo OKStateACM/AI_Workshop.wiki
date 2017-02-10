@@ -172,7 +172,7 @@ As a group, we will work through the letter classification problem to get a conc
 
 The first thing you will need to do is login and install some libraries on CSX. Follow the guide [[here|Getting Setup]]
 
-* [[Classic Classification Problem|]] - recognizing handwritten characters from an image - (aka Optical Character Recognition)
+* [[Classic Classification Problem|Classifying-The-MNIST-Dataset]] - recognizing handwritten characters from an image - (aka Optical Character Recognition)
 * [[Reinforcement Learning|]] - learn by doing, and failing several thousand times, to play a game
-* [[Convolution Networks|]] - advanced computer vision image recognition
-* [[LSTM Generator|LSTM_Generator]] - let your computer write for you!
+* [[Convolution Networks|Computer-Vision-with-Convolution_Networks]] - advanced computer vision image recognition
+* [[LSTM Generator|LSTM-Generator]] - let your computer write for you!
