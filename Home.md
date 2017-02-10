@@ -23,6 +23,8 @@
 
 ## Intro to AI
 
+![generic-ai-image](https://verst.imgix.net/rhh755/i7drxwulmfnfyaeo7ohhbutasvi63wbg)
+
 * Prerequisites:
   * *Familiarity* with calculus, especially a conceptual understanding of what a derivative is.
   * What a vector is -> [quick intro](https://www.mathsisfun.com/algebra/vectors.html) -- just know *what* they are, not even how to math with them. The term may be used a bit.
