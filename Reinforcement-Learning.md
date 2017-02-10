@@ -52,11 +52,15 @@ Another approach to RL is the idea of a **policy** function. If you think of the
 
 We can use neural networks to represent our policy functions. It would be nice if we could find the **gradient** of our policy function with respect to our reward signal, however we don't know exactly what the reward function is, as it is part of the environment which our actor does not know about. If we could calculate the gradient, we could use our standard SGD algorithm to train the policy. 
 
-Therefore, the first step in the Policy Gradient scheme is to find some way to *approximate* the gradient of the policy function. There are various methods to do that, such as *vanilla policy gradients*, *natural policy gradients*. 
+Therefore, the first step in the Policy Gradient scheme is to find some way to *approximate* the gradient of the policy function. There are various methods to do that, such as *vanilla policy gradients*, *natural policy gradients* (more info [here](http://www.scholarpedia.org/article/Policy_gradient_methods#Approaches_to_Policy_Gradient_Estimation). We'll look at a simple method, called the *finite difference* approach. The idea is simple: try out several policies, close to the original policy, and calculate the average rate of change with respect to each parameter (aka gradient). Note, however, that we need to do several **rollouts** before we get an idea of the gradient. A rollout (sometimes called an experiment) is a complete run through our environment. This might be a single game of chess, for instance. 
+
+Once we have an idea of the gradient, we can adjust our policy to do better over time. As we train on more and more rollouts, our actor improves.
 
 ## Code
 
 adapted from [here](https://github.com/tpbarron/rlflow/blob/master/examples/grad/nnet_cartpole_pg.py)
+
+#DDPG
 
 # References
 
