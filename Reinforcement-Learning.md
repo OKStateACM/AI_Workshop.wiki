@@ -1,0 +1,51 @@
+# Reinforcement Learning
+
+Reinforcement is a large topic, that covers many difference disciplines and fields. And Reinforcement learning is just one small part of artificial intelligence as a whole. That just goes to show how *large* the topic of artificial intelligence is. If you are interested in reinforcement learning, or *become* interested after going through some examples, I would encourage you to read some or all of the book [*Reinforcement Learning: An introduction* by Richard Sutton](https://webdocs.cs.ualberta.ca/~sutton/book/the-book-1st.html), which is available online. It covers a very wide range of topics related to RL (reinforcement learning)
+
+### Ok, so what *is* Reinforcement Learning??
+
+Reinforcement algorithms generally have an *actor* that takes actions within some environment. This can be a robot navigating a room, or a computer playing in the game world of World of Warcraft, or even working within the environment of a chess game. At every step of the way, the actor performs an action, and is given some *reward* signal to indicate whether it is doing well or not. In a video game, this may be your current score. In a game like chess, the reward signal may be given at the end of the game based on a win or a loss. 
+
+In other demonstrations, we've generally had a **supervised** learning algorithm. In other words, when our network made a prediction, we knew if it was correct, or how badly it did, and we used that information to update our network accordingly. There has been some expert supervision that can attest to whether our program has produced correct values. With the MNIST example, this was encoded in the dataset itself. Every image was labeled exactly what digit it contained, so after our network guessed which digit it saw, we could train it to do better. However, in many problems we don't always know if the output of our network is a good or bad until much later. For instance, video games are a classic example for RL. If we have an AI opponent in a game, it may be making hundreds of actions per minute in games like Starcraft, for instance. However, its performance is only judged by whether or not it wins the game. If it wins, it must have done something right. If it loses, it must have made some bad moves. The trouble is, we don't know *which* moves were good or bad. If it was playing go or chess, it may have made a brilliant opener, but failed to follow through later in the game. This is a problem that newer algorithms such as Deep Mind's algorithm in Alpha Go attempts to address.
+
+What makes RL different from many other disciplines in AI research is that it is very goal oriented. Many valuable problems can be phrased as having an *actor* in some *environment* attempting to reach some *goal*, which it is *rewarded* for. Note the emphasis on key phrases. These elements more or less make up RL. 
+
+## How does it work?
+
+There are countless reinforcement algorithms, that work in a variety of ways. Some of them use neural networks, many of them don't. We will look at two approaches, Q-learning and Policy Gradients. 
+
+## Q-Learning
+
+The goal of a Q-Learning algorithm is to maximize *future* rewards. We introduce the Q function, which has two inputs:
+
+` Q: S X A -> R `
+
+where:
+
+* S is a state
+* A is an action
+* R is the Reward for taking action A in state S.
+
+In other words, the Q function determines how much reward the agent can expect to receive (call this, R) if, when in a particular state (call this S), it takes a particular action (call this A).
+
+The goal of Q-learning is to learn this function. In simple Q-learning, this is done by creating a table of all possible states and actions. After taking an action, the actor receives its reward, and can update values in the table. The update of values is usually done according to this messy math formula:
+
+![Q-learning math](https://wikimedia.org/api/rest_v1/media/math/render/svg/7a2a11876f4a2bef1198beb780a769cfa5c21af3)
+
+Which is a fancy way of saying take the old value in the table, and adjust it based on the new observed value, and an estimate of what it can expect to receive later. 
+
+As you can imagine, having a table of all states and actions doesn't work for even a simple game like pong, where the total possible of game states, *all* possible positions of the paddles, *all* possible positions for the ball, and **all** possible velocities of the ball becomes very large and unmanageable. However, for simpler grid based games, like tic tac toe, this approach works well, and has been proven to converge on the optimal solution (aka the *best* possible actions) (with enough time, of course). 
+
+### Deep Q-Learning
+
+With the recent resurgence in neural network research, researchers at DeepMind created the Deep Q-Learning algorithm. Rather than attempting to learn the *exact* representation of the Q-function, we use a neural network to *approximate* the Q-function, and use the reward signal as our error signal. This turns out to be a much more tractable problem. Researchers at DeepMind applied this algorithm (with several small tweaks and such to improve performance) to 50 Atari games, and got better-than-human level performance in about half of them, using raw screen images as their actor's input, just as a human might have. Their actors used the learned Q-function to select actions that had the highest reward.
+
+## Code
+
+adapter from [here](https://gist.github.com/fheisler/430e70fa249ba30e707f)
+
+## Policy Gradient
+
+# References
+
+* [*Reinforcement Learning: An introduction* by Richard Sutton](https://webdocs.cs.ualberta.ca/~sutton/book/the-book-1st.html)
