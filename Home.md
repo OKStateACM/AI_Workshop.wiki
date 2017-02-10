@@ -93,6 +93,8 @@ Artificial intelligence is a difficult topic to talk about. There are many diffe
         * (the gradient is a 2D vector, containing some part **m** and some part **b**. If we think of our parameters **m** and **b** as a 2D vector as well, <**m,b**>, then this step is just <**m,b**> + **gradient**)
       * if we take small enough steps, we are assured that our loss will improve when we do this
 
+![ANN](http://cs231n.github.io/assets/nn1/neural_net.jpeg)
+
 * This is where neural networks come in
   * What is a *neural network*?
     * Simple construction of simple mathematical units called *neurons*
@@ -107,12 +109,22 @@ Artificial intelligence is a difficult topic to talk about. There are many diffe
   * ANN is simply being used as a **model** and is certainly not the *only* model.
   * Ex: linear regression can be modeled as an ANN
   * The *'function space'* can have millions of dimensions to it - aka parameters - whereas linear regression only has 2 dimensions: slope & intercept
-* Typically use neuons that are **rectified Linear Units** or "ReLU"'s for short.
+
+![ReLU](https://i.stack.imgur.com/8CGlM.png)
+
+*Rectified Linear Function*
+
+* Typically use neurons that are **rectified Linear Units** or "ReLU"'s for short.
+  * linear functions are easy to deal with in calculus (aka gradients)
+  * cheap to compute (matrix multiplication input*W where W is matrix of weights)
+  * disadvantage: a linear transformation applied to a linear transformation = a single linear transformation
+  * solution: activation function -> apply a non-linear transformation between layers
+  * typically use tanh, or sigmoid (logistic function), squishes the output to (0,1) / (-1, 1)
 * Many different classes of ANNs
   * What do you use as your neurons? -> linear with sigmoid activation?
-  * how are they organized? stacked layers? completely connected? can the network output be used as input?
+  * how are they organized? stacked layers? completely connected (every neuron connected to every other neuron)? can the network output be used as an input?
   * How many neurons do you have? How many *layers* do you have?
-  * Briefly introduce *recurrent neural networks* (RNNs) and *convolution neural networks* (CNNs) -> just classes of ANNs
+  * network types such as *recurrent neural networks* (RNNs) and *convolution neural networks* (CNNs) -> just classes of ANNs
   * *The takeaway is that ANNs are just a broad class of __functions__ that have many __parameters__*
 
 ### Training
