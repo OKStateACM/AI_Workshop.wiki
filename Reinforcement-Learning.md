@@ -64,4 +64,5 @@ adapted from [here](https://github.com/tpbarron/rlflow/blob/master/examples/grad
 
 # References
 
+* Great [lecture](http://videolectures.net/rldm2015_silver_reinforcement_learning/) by David Silver on Reinforcement Learning
 * [*Reinforcement Learning: An introduction* by Richard Sutton](https://webdocs.cs.ualberta.ca/~sutton/book/the-book-1st.html)
