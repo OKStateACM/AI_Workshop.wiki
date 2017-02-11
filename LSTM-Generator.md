@@ -26,21 +26,78 @@ The power of LSTM is used for many problems that are continuous over time. Probl
 
 Given this powerful tool, we can also process text or musical notes as a signal that varies in time. For music, as time progresses, the note changes. For text, we can think of starting at the first word or character, and as 'time' progresses, more text is read sequentially, and the words change. In this way we can also use LSTM and recurrent networks to work with sequences of text, words, or anything really.
 
-With the MNIST data set, we were interested in *classifying* a given input, using a supervised learning system where all of our inputs were already labeled with the "correct" value. The goal of the network was to produce the correct classification for any given input. In this example, our network will be fed some text, and the goal will be to *predict* what comes next. After every prediction, we can feed that back into the network, and continue asking the network to produce more predictions. In this way, we will use an AI neural network to **generate** new text that is *similar* to the text that it was trained on. If the network has only ever seen ranting forum posts, it will predict text that is similar to ranting forum posts. In our example, we will use a large collection of Shakespeare as the training data.
+With the MNIST data set, we were interested in *classifying* a given input, using a supervised learning system where all of our inputs were already labeled with the "correct" value. The goal of the network was to produce the correct classification for any given input. In this example, our network will be fed some text, and the goal will be to *predict* what comes next. After every prediction, we can feed that back into the network, and continue asking the network to produce more predictions. In this way, we will use an AI neural network to **generate** new text that is *similar* to the text that it was trained on. If the network has only ever seen ranting forum posts, it will predict text that is similar to ranting forum posts. In our example, we will use a book from the Gutenberg free book repository.
 
 ## Code
 
-This code is adapted from TFLearn's own documentation examples.
+This code is adapted from TFLearn's own documentation examples. Before you get started, you will need a *corpus* of input data. I chose to use "Grimms' Fairy Tales", downloaded from project [Gutenberg](https://www.gutenberg.org/wiki/Main_Page). You can find another book, or input source if you'd like. 
 
-First, import everything. Note that we need to import a few more libraries to download and handle the data this time.
+As for the code, first, import tflearn and the modules we will use. 
 
-The next step is to download the Shakespeare quotes, and process it.
+```
+import tflearn
+from tflearn.data_utils import *
+```
 
-And finally, build the network.
+Next, indicate the path to the input file. We also will need to know how many characters will be in a 'sequence'. The network will work with chunks of text while it trains. This maxlen variable will be used to set the size of those chunks. 
 
-We now train the network. This will take some time, on the order of several hours. To speed things up, a *pretrained* model is provided. Download and load the pretrained model.
+```
+path = "corpus.txt" #path to the input file
+maxlen = 100
+```
 
-And start generating Shakespeare quotes!
+And of course, load the data using tflearn's helpful utilities. This will process the large textfile into a list of sequences (which are just vectors) which will be used as the actual training input. Note that char_idx is a dictionary of all the charcters that appeared in the input text. Our network should only output *these* characters, so we will hold on to it for now.
+
+```
+X, Y, char_idx = \
+    textfile_to_semi_redundant_sequences(path, seq_maxlen=maxlen, redun_step=2)
+```
+
+Next, build the ANN model using LSTM layers, and [dropout|] layers
+
+```
+input = tflearn.input_data([None, maxlen, len(char_idx)])   # input is a string of *maxlen* characters
+lstm1 = tflearn.lstm(input, 256, return_seq=True)           # LSTM layer
+dropout1 = tflearn.dropout(lstm1, 0.5)                      # dropout to avoid overfitting
+lstm2 = tflearn.lstm(dropout1, 256)                         # LSTM layer
+dropout2 = tflearn.dropout(lstm2, 0.5)                      # droupout to avoid overfitting
+output = tflearn.fully_connected(dropout2, len(char_idx), activation='softmax')
+optimizer = tflearn.regression(output, optimizer='adam', loss='categorical_crossentropy',
+            learning_rate=0.001)
+```
+
+In previous examples, we used tflearn to train a DNN (Deep Neural Network), we want it to use it differently. tflearn has a utility for sequence generation, so we will use that rather than the generic DNN model. Here we specify the *dictionary* of charcters from before.
+
+```
+# Use TFlearn's sequence generator
+model = tflearn.SequenceGenerator(optimizer, dictionary=char_idx,
+        seq_maxlen=maxlen,
+        clip_gradients=5.0,
+        checkpoint_path='guten')
+```
+
+We now train the network. This will take some time, on the order of several hours. To speed things up, a *pretrained* model is provided. Download and load the pretrained model from github. **note that csx does not work with the pretrained model. sorry!**
+
+```model.load('guten-model')```
+
+A note about the 'temperature' setting for generating text. The low the temperature, the more likely it is for the generator to pick the "most likely" value out of the network. In cases like the MNIST task, this is exactly what we wanted. We wanted the most likely class from the network. However, with a genertive task like this, that can lead to extremely redundant text. Either it can get stuck in a loop, or it can start completely copying word for word from its training data. 
+
+```
+# and train!
+for i in range(50):   #train for 50 epochs, but print some output inbetween each one
+    seed = random_sequence_from_textfile(path, maxlen) #start with a random prompt from the input text
+    print("-- TESTING...")
+    print("-- Test with temperature of 1.0 --")
+    print(model.generate(600, temperature=1.0, seq_seed=seed)) #generate 600 characters with a lot of diversity
+    print("-- Test with temperature of 0.5 --")
+    print(model.generate(600, temperature=0.5, seq_seed=seed)) # generate 600 characters with less diversity
+    print("-- Test with temperature of 0.1 --")
+    print(model.generate(600, temperature=0.1, seq_seed=seed)) # generate 600 characters with much less diversity
+    model.fit(X, Y, validation_set=0.2, batch_size=128,        # finally, train for a while (1 epoch - looking at *every* sequence generated from the input once)
+            n_epoch=1, run_id='guten')
+```
+
+And start generating text!
 
 # Analysis
 
