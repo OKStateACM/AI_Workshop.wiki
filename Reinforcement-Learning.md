@@ -54,13 +54,26 @@ We can use neural networks to represent our policy functions. It would be nice i
 
 Therefore, the first step in the Policy Gradient scheme is to find some way to *approximate* the gradient of the policy function. There are various methods to do that, such as *vanilla policy gradients*, *natural policy gradients* (more info [here](http://www.scholarpedia.org/article/Policy_gradient_methods#Approaches_to_Policy_Gradient_Estimation). We'll look at a simple method, called the *finite difference* approach. The idea is simple: try out several policies, close to the original policy, and calculate the average rate of change with respect to each parameter (aka gradient). Note, however, that we need to do several **rollouts** before we get an idea of the gradient. A rollout (sometimes called an experiment) is a complete run through our environment. This might be a single game of chess, for instance. 
 
-Once we have an idea of the gradient, we can adjust our policy to do better over time. As we train on more and more rollouts, our actor improves.
+Once we have an idea of the gradient, we can adjust our policy to do better over time. As we train on more and more rollouts, our actor improves. Just as with the other examples we've seen, as we train our network, it slowly gets better. In this case, our network becomes better at predicting "good" moves for the actor to make.
 
 ## Code
 
+We will be using the Open AI Gym, which is a site with a collection of reinforcement learning problems. We are also going to use another python library to implement the policy gradient estimation. you will need to get these packages on csx.
+
+`pip3 install --user rlflow`
+`pip3 install --user gym`
+
+### Imports
+
+we need to import all of our libraries! tflearn to make the neural network, rlflow for the policy gradient algorithm, and the gym to load our environment.
+
+We're going to be learning the [cart-pole](https://gym.openai.com/envs/CartPole-v0) example environment.
+
+
+
+
 adapted from [here](https://github.com/tpbarron/rlflow/blob/master/examples/grad/nnet_cartpole_pg.py)
 
-#DDPG
 
 # References
 
