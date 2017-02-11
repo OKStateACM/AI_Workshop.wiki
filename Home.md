@@ -89,13 +89,18 @@ Artificial intelligence is a difficult topic to talk about. There are many diffe
       * Can be thought of as a tangent **plane** rather than tangent **line**
       * **Is a vector that points in the direction of greatest change**
     * Let's use a linear regression tasks as an example:
-      1 we pick random parameters, m, and b, for f(x)=**m**x+**b**
-      2 for some input, calculate the output of the network and the loss function (called the *forward pass*)
-      3 evaluate the **gradient** of our loss function **with respect to our parameters, m and b** (aka. calculate the derivative) (called the *backward pass*)
-      4 change parameters **m** and **b** along the gradient 
+
+      1. we pick random parameters, m, and b, for f(x)=**m**x+**b**
+
+      2. for some input, calculate the output of the network and the loss function (called the *forward pass*)
+
+      3. evaluate the **gradient** of our loss function **with respect to our parameters, m and b** (aka. calculate the derivative) (called the *backward pass*)
+
+      4. change parameters **m** and **b** along the gradient 
         * (the gradient is a 2D vector, containing some part **m** and some part **b**. If we think of our parameters **m** and **b** as a 2D vector as well, <**m,b**>, then this step is just <**m,b**> + **gradient**)
         * if we take small enough steps, we are assured that our loss will improve when we do this
-      5 GOTO 2:
+      
+      5. GOTO 2:
 
 ![ANN](http://cs231n.github.io/assets/nn1/neural_net.jpeg)
 
