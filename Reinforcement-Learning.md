@@ -57,13 +57,53 @@ We will be using the Open AI Gym, which is a site with a collection of reinforce
 `pip3 install --user rlflow`
 `pip3 install --user gym`
 
-### Imports
-
-we need to import all of our libraries! tflearn to make the neural network, rlflow for the policy gradient algorithm, and the gym to load our environment.
-
 We're going to be learning the [cart-pole](https://gym.openai.com/envs/CartPole-v0) example environment.
 
+```
+import gym
+import tensorflow as tf
+import tflearn
 
+tf.global_variables_initializer = tf.initialize_all_variables # hack around csx old tensorflow version
+
+
+from rlflow.core import tf_utils
+from rlflow.policies.f_approx import Network
+from rlflow.algos.grad import PolicyGradient
+
+if __name__ == "__main__":
+    env = gym.make("CartPole-v0")
+    # we can't render on csx, so redefine the 'render' function to do nothing, instead of crash.
+    def donothing(*args, **kwargs):
+        pass
+    env.render = donothing
+
+    with tf.Session() as sess: # wee need a tensorflow session.... don't worry about this line.
+
+        # Build neural network (very small network, with 1 hidden layer of 4 neurons)
+        input_tensor = tflearn.input_data(shape=tf_utils.get_input_tensor_shape(env))
+        net = tflearn.fully_connected(input_tensor, 4, activation='sigmoid')
+        net = tflearn.fully_connected(net, env.action_space.n, activation='softmax')
+
+        # tell RLFlow that our model is a ANN
+        policy = Network(net,
+                         sess,
+                         Network.TYPE_PG)
+
+        #Setup the policy gradient algorithm in RLflow
+        pg = PolicyGradient(env,
+                            policy,
+                            session=sess,
+                            episode_len=1000,
+                            discount=True,
+                            optimizer='adam')
+
+        #And finally, train for a bit.
+
+        pg.train(max_episodes=50000)
+        rewards = pg.test(episodes=10)
+        print ("Average: ", float(sum(rewards)) / len(rewards))
+```
 
 
 adapted from [here](https://github.com/tpbarron/rlflow/blob/master/examples/grad/nnet_cartpole_pg.py)
