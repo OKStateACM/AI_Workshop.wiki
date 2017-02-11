@@ -1,6 +1,6 @@
 # Classifying the MNIST Dataset
 
-In this example, we are trying to recognize which digit is present in a 64x64 pixel greyscale image. Here's an example of one of the images:
+In this example, we are trying to recognize which digit is present in a 28x28 pixel greyscale image. Here's an example of one of the images:
 
 ![the digit 3](https://www.analyticsvidhya.com/wp-content/uploads/2016/10/3.png)
 
