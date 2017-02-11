@@ -40,12 +40,6 @@ As you can imagine, having a table of all states and actions doesn't work for ev
 
 With the recent resurgence in neural network research, researchers at DeepMind created the Deep Q-Learning algorithm. Rather than attempting to learn the *exact* representation of the Q-function, we use a neural network to *approximate* the Q-function, and use the reward signal as our error signal. This turns out to be a much more tractable problem. Researchers at DeepMind applied this algorithm (with several small tweaks and such to improve performance) to 50 Atari games, and got better-than-human level performance in about half of them, using raw screen images as their actor's input, just as a human might have. Their actors used the learned Q-function to select actions that had the highest reward.
 
-## Code
-
-We will teach our computer to play tic-tac-toe using Q Learning. 
-
-adapted from [here](https://gist.github.com/fheisler/430e70fa249ba30e707f)
-
 ## Policy Gradient
 
 Another approach to RL is the idea of a **policy** function. If you think of the Q-function as a **value** function, where the output of the function is the **value** of a given action, the **policy** function output instead attempts to directly address the problem of what action to take next. There are many similarities between a policy function and a value function. However, where a value function can be *used* to make good actions, a policy function is trained *directly* to take good actions. 
