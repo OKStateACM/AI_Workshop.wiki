@@ -15,13 +15,11 @@ Convolution layers are another functional element that we can add to neural netw
 
 For every pixel in the original image, a filter is passed over it. the new value is the result of averaging all the color values of neighboring pixels in an *n*×*n* sized square.
 
-![image grid box filter]()
+![image grid filter](https://community.arm.com/cfs-file/__key/communityserver-blogs-components-weblogfiles/00-00-00-20-66/4786.conv.png)
 
 Another blurring technique, called Gaussian blur, works very similarly. A square box is used for every pixel in the original image, and a new pixel color is produced by averaging all the pixels in the box. The difference is that each pixel in the filter is *weighted* based on how far away it is from the center. In effect, pixels closer to the center affect the output more than those farther away. This leads to a more natural blurring, and avoids artifacts that can be present in the box blur.
 
 A convolution layer is a similar process. An *n*×*n* square is used for every pixel. Every pixel in the filter square has a *weight* of how much it contributes to the final output. A convolution layers would effectively be a box blur if all of the weights were the same. Additionally, a convolution layer could effectively be a Gaussian blur if the weights in the center were stronger than the weights towards the edge. By passing this filter over **every** pixel in the original image, we generate a new output image with some **convolution** filter applied. Many other filters work this way, from blur filters, to edge detection filters, and many more.
-
-![image comparison of box+guassian filters]()
 
 Convolution layers leave the weights as *trainable* parameters. This means that the network will learn what filters would benefit it in its task. For instance, an edge detection filter might help to see outlines of shapes. A blur filter might help to see overall color regions. And the best part is that we, as human beings, don't have to decide exactly what is needed, or how it is used. Like our previous example, we can *train* the weights in the convolution layer using SGD, iteratively improving the performance of the entire network by slightly tweaking the weight parameters until we are satisfied with its performance. Just as we did in the first example, we can stack multiple convolution layers on top of one another. In fact, there are many different configurations with convolution networks, and each has their merits.
 
