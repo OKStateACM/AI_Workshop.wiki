@@ -61,7 +61,6 @@ if myVar==20:
 else:
   print(myVar, "is not 20.")
   myVar = myVar + 1   # note, this is a comment
-  myVar++  # some different shortcuts for adding 1
   myVar += 5  # or we can add something other than 1
 print("This is not part of the if clause")
 ```
