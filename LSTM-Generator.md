@@ -78,7 +78,9 @@ model = tflearn.SequenceGenerator(optimizer, dictionary=char_idx,
 
 We now train the network. This will take some time, on the order of several hours. To speed things up, a *pretrained* model is provided. Download and load the pretrained model from github. **note that csx does not work with the pretrained model. sorry!**
 
-```model.load('guten-model')```
+```
+model.load('guten-model')
+```
 
 A note about the 'temperature' setting for generating text. The low the temperature, the more likely it is for the generator to pick the "most likely" value out of the network. In cases like the MNIST task, this is exactly what we wanted. We wanted the most likely class from the network. However, with a genertive task like this, that can lead to extremely redundant text. Either it can get stuck in a loop, or it can start completely copying word for word from its training data. 
 
